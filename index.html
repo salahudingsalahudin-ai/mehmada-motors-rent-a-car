@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehmada Motors &amp; Rent a Car — Gujrat City | Open 24 Hours</title>
+<meta name="description" content="Mehmada Motors & Rent a Car, Gujrat City. Toyota Land Cruiser Prado & Hilux Revo on rent, with or without driver. Open 24 hours. Call or WhatsApp 0313 4859526.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c; --surface:#141416; --card:#191b1e; --line:rgba(255,255,255,.08);
+    --text:#f5f5f3; --muted:#9aa0a6; --lime:#c8f04b; --lime-dark:#a8d61f;
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  ::selection{background:var(--lime);color:#111}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+  header.scrolled{background:rgba(11,11,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.4px}
+  .logo .mark{width:34px;height:34px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:800;font-size:19px}
+  .logo small{display:block;font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--muted)}
+  .nav-links{display:flex;gap:30px;font-size:14px;font-weight:600;color:#cfd2d6}
+  .nav-links a:hover{color:var(--lime)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:#111;font-weight:800;border:none;border-radius:999px;padding:12px 22px;font-size:14px;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s;font-family:inherit;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,240,75,.28);background:#d6ff5e}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--lime);color:var(--lime);box-shadow:none}
+  .btn.small{padding:10px 18px}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;color:#fff;font-size:20px;width:42px;height:42px;cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:300vh;padding:0}
+  .hero-pin{position:sticky;top:0;height:100vh;min-height:620px;display:flex;align-items:center;overflow:hidden;padding:140px 0 120px}
+  .hero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(200,240,75,.14),transparent 65%);right:-140px;top:-80px;pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--lime);background:rgba(200,240,75,.08);border:1px solid rgba(200,240,75,.25);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(200,240,75,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-1.5px}
+  h1 .line{display:block;overflow:hidden}
+  h1 .line span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  h1 .line:nth-child(2) span{animation-delay:.12s}
+  h1 .line:nth-child(3) span{animation-delay:.24s}
+  h1 .lime{color:var(--lime)}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero p.lead{color:var(--muted);font-size:17px;line-height:1.65;margin:22px 0 28px;max-width:520px;opacity:0;animation:fadeUp .8s .35s forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .5s forwards}
+  .hero-stats{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--line);padding-top:26px;opacity:0;animation:fadeUp .8s .65s forwards}
+  .hero-stats div{flex:1}
+  .hero-stats div+div{border-left:1px solid var(--line);padding-left:26px}
+  .hero-stats b{display:block;font-size:26px;font-weight:800}
+  .hero-stats span{font-size:13px;color:var(--muted)}
+  .hero-media{position:relative}
+  .hero-media .car{border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:translateX(60px);opacity:0;animation:slideIn 1s .3s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes slideIn{to{transform:translateX(0);opacity:1}}
+  .hero-media .car img{width:100%;height:440px;object-fit:cover;object-position:center 30%}
+  .hero-media .badge{position:absolute;left:-14px;bottom:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:floaty 3.4s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .hero-media .badge b{font-size:20px}
+  .hero-media .badge b i{color:var(--lime);font-style:normal}
+  .hero-media .badge span{display:block;font-size:12px;color:var(--muted)}
+
+  /* ---------- booking bar ---------- */
+  .booking{margin:34px 0 0}
+  .booking-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .booking-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+  .booking-top .label{font-size:13px;font-weight:700;color:var(--muted)}
+  .toggle{display:inline-flex;background:#0c0c0d;border:1px solid var(--line);border-radius:999px;padding:4px}
+  .toggle button{border:none;background:transparent;color:#cfd2d6;font-family:inherit;font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.25s}
+  .toggle button.active{background:var(--lime);color:#111}
+  .booking-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  .field select,.field input{width:100%;background:#0c0c0d;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;font-family:inherit;font-size:14px;font-weight:600;outline:none}
+  .field select:focus,.field input:focus{border-color:var(--lime)}
+  .field input[type="date"]{color-scheme:dark}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0 10px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.8px;line-height:1.1}
+  .sec-head p{color:var(--muted);font-size:15px;line-height:1.6;max-width:420px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+  /* fleet */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .tabs button{background:var(--surface);border:1px solid var(--line);color:#cfd2d6;font-family:inherit;font-weight:700;font-size:13px;padding:10px 20px;border-radius:999px;cursor:pointer;transition:.25s}
+  .tabs button.active{background:var(--lime);color:#111;border-color:var(--lime)}
+  .fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .car-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .car-card:hover{transform:translateY(-6px);border-color:rgba(200,240,75,.45);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .car-card .img{height:210px;overflow:hidden}
+  .car-card .img img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .5s}
+  .car-card:hover .img img{transform:scale(1.06)}
+  .car-card .body{padding:20px 20px 22px}
+  .car-card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);background:rgba(200,240,75,.09);border:1px solid rgba(200,240,75,.22);padding:5px 10px;border-radius:999px;margin-bottom:10px}
+  .car-card h3{font-size:19px;font-weight:800;margin-bottom:6px}
+  .car-card .meta{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .car-card .row{display:flex;justify-content:space-between;align-items:center}
+  .car-card .price b{font-size:17px}
+  .car-card .price span{display:block;font-size:12px;color:var(--muted)}
+
+  /* why */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .why-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;transition:transform .3s,border-color .3s}
+  .why-card:hover{transform:translateY(-5px);border-color:rgba(200,240,75,.4)}
+  .why-card .ico{width:46px;height:46px;border-radius:14px;background:rgba(200,240,75,.12);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+  .why-card h3{font-size:16px;font-weight:800;margin-bottom:8px}
+  .why-card p{font-size:14px;color:var(--muted);line-height:1.6}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+  .step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:20px;right:22px;font-size:44px;font-weight:800;color:rgba(200,240,75,.16)}
+  .step h3{font-size:17px;font-weight:800;margin:14px 0 8px}
+  .step p{font-size:14px;color:var(--muted);line-height:1.65}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}
+  .contact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+  .contact-card h3{font-size:22px;font-weight:800;margin-bottom:20px}
+  .c-row{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .c-row:first-of-type{border-top:none}
+  .c-row .ico{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(200,240,75,.12);display:grid;place-items:center;font-size:18px}
+  .c-row b{display:block;font-size:14px;margin-bottom:3px}
+  .c-row span,.c-row a{font-size:14px;color:var(--muted);line-height:1.55}
+  .c-row a:hover{color:var(--lime)}
+  .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+  /* footer */
+  footer{margin-top:90px;border-top:1px solid var(--line);background:#0e0e0f}
+  .foot{padding:56px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:40px}
+  .foot h4{font-size:16px;font-weight:800;margin-bottom:14px}
+  .foot p{color:var(--muted);font-size:14px;line-height:1.65}
+  .sub-row{display:flex;gap:10px;margin-top:16px;max-width:440px}
+  .sub-row input{flex:1;background:#0c0c0d;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:14px;outline:none}
+  .sub-row input:focus{border-color:var(--lime)}
+  .sub-ok{color:var(--lime);font-size:13px;font-weight:700;margin-top:10px;display:none}
+  .foot-links{list-style:none}
+  .foot-links li{margin-bottom:11px}
+  .foot-links a{color:var(--muted);font-size:14px;font-weight:600}
+  .foot-links a:hover{color:var(--lime)}
+  .copy{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.4);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  /* ---------- scroll motion ---------- */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--lime),#e9ff8a);z-index:80;box-shadow:0 0 12px rgba(200,240,75,.7)}
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0e0e0f;padding:16px 0;margin-top:70px}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 22s linear infinite}
+  .marquee-track span{font-size:19px;font-weight:800;letter-spacing:2px;white-space:nowrap;padding-right:14px;color:#e8e8e6}
+  .marquee-track span i{color:var(--lime);font-style:normal;padding-right:14px}
+  @keyframes scrollX{to{transform:translateX(-50%)}}
+  .reveal-left{opacity:0;transform:translateX(-48px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal-right{opacity:0;transform:translateX(48px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal-zoom{opacity:0;transform:scale(.88);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal-left.in,.reveal-right.in,.reveal-zoom.in{opacity:1;transform:none}
+  .reveal-left.d1,.reveal-right.d1,.reveal-zoom.d1{transition-delay:.12s}
+  .reveal-left.d2,.reveal-right.d2,.reveal-zoom.d2{transition-delay:.24s}
+  .sec-head h2{position:relative;display:inline-block;padding-bottom:12px}
+  .sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:64px;border-radius:4px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .8s .3s cubic-bezier(.2,.7,.2,1)}
+  .sec-head.in h2::after{transform:scaleX(1)}
+  .hero-media .car{will-change:transform}
+  .car-card .img img{will-change:transform}
+  .btn .arr{display:inline-block;transition:transform .25s}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* ---------- hero carousel (full-bleed background) ---------- */
+  .hero-overlay{position:relative;z-index:2}
+  .hero-overlay>*{max-width:640px}
+  .rating-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 16px;margin-top:26px;backdrop-filter:blur(6px);width:max-content;max-width:100%}
+  .rating-pill b{font-size:18px}
+  .rating-pill b i{color:var(--lime);font-style:normal}
+  .rating-pill span{font-size:12px;color:var(--mut)}
+  .carousel{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+  .carousel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,6,.85) 0%,rgba(5,5,6,.55) 42%,rgba(5,5,6,.12) 75%,rgba(5,5,6,.3) 100%),linear-gradient(180deg,rgba(5,5,6,.4),rgba(5,5,6,0) 30%,rgba(5,5,6,0) 60%,rgba(5,5,6,.6))}
+  .slides{display:flex;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .slide{position:relative;flex:0 0 100%;height:100%;cursor:pointer}
+  .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;pointer-events:none}
+  .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
+  .slide-info{position:absolute;right:24px;bottom:96px;z-index:2;background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 18px;max-width:320px;backdrop-filter:blur(8px)}
+  .slide-info .tag{display:inline-block;background:rgba(200,240,75,.16);border:1px solid rgba(200,240,75,.5);color:var(--lime);font-size:11px;font-weight:800;letter-spacing:1.5px;padding:5px 9px;border-radius:99px;margin-bottom:8px}
+  .slide-info h3{font-size:21px;margin:0 0 3px}
+  .slide-info p{color:#d8d8d2;font-size:13px;margin:0 0 6px}
+  .slide-info .rate{display:block;font-weight:800;font-size:15px;margin-bottom:12px}
+  .slide-cta{display:block;width:100%;background:var(--lime);color:#111;border:0;border-radius:99px;padding:11px 16px;font-weight:800;font-size:13px;cursor:pointer}
+  .dots{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:3;display:flex;gap:7px}
+  .dots span{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .3s,background .3s}
+  .dots span.on{width:24px;background:var(--lime)}
+  @media(max-width:640px){
+    .hero{height:300vh}
+    .hero-pin{height:100svh;min-height:0;padding:120px 0 160px}
+    .slide-info{left:16px;right:16px;bottom:88px;max-width:none;padding:12px 14px;display:flex;align-items:center;gap:12px}
+    .slide-info .tag,.slide-info p,.slide-info .rate{display:none}
+    .slide-info h3{font-size:16px;margin:0;flex:1}
+    .slide-cta{width:auto;margin:0;flex:0 0 auto;padding:10px 14px}
+    .rating-pill{display:none}
+    .dots{bottom:12px}
+  }
+
+  /* ---------- customizer modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;display:none}
+  .modal.open{display:block}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+  .modal-card{position:relative;max-width:560px;margin:5vh auto 0;background:#141416;border:1px solid var(--line);border-radius:20px;padding:24px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-x{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#1d1d1f;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+  .modal-head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .modal-head img{width:96px;height:72px;object-fit:cover;border-radius:12px}
+  .modal-kicker{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 4px}
+  .modal-head h3{font-size:20px;margin:0 0 3px}
+  .modal-head p{color:var(--mut);font-size:13px;margin:0}
+  #custForm label{display:block;font-size:13px;font-weight:700;margin-bottom:12px;color:#cfcfc8}
+  #custForm input,#custForm select{width:100%;margin-top:6px;background:#0f0f10;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;outline:none}
+  #custForm input:focus,#custForm select:focus{border-color:var(--lime)}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .seg{display:flex;background:#0f0f10;border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px;margin-bottom:14px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--mut);padding:10px;border-radius:99px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .seg button.on{background:var(--lime);color:#111}
+  .wa-label input{font-weight:800;font-size:16px;letter-spacing:.5px}
+  .wa-hint{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:6px}
+  .summary{background:#0f0f10;border:1px dashed rgba(200,240,75,.4);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;color:#d8d8d2;margin:0 0 14px;white-space:pre-line}
+  .btn.big{width:100%;justify-content:center;padding:15px;font-size:16px}
+  @media(max-width:640px){.modal-card{margin:3vh 12px 0;padding:20px}.slide{min-height:380px}.frow{grid-template-columns:1fr 1fr}}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-media .car img{height:300px}
+    .fleet-grid{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .booking-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#101012;border-bottom:1px solid var(--line);flex-direction:column;padding:18px 22px;gap:16px}
+    .nav-links.open{display:flex}
+    .burger{display:block}
+    .nav-cta .btn.ghost{display:none}
+  }
+  @media (max-width:600px){
+    .logo{font-size:15px}
+    .logo small{font-size:9px;letter-spacing:1.5px}
+    .nav-cta .btn.small{padding:10px 14px;font-size:13px}
+    .fleet-grid{grid-template-columns:1fr}
+    .booking-grid{grid-template-columns:1fr}
+    .hero-stats b{font-size:20px}
+    .foot-grid{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark">M</span><span>MEHMADA<small>MOTORS &amp; RENT A CAR</small></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#fleet">Fleet</a>
+      <a href="#why">Why Us</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ghost small" href="tel:+923134859526">&#9742; 0313 4859526</a>
+      <a class="btn small" href="https://wa.me/923134859526?text=Assalam-o-Alaikum%2C%20I%20want%20to%20book%20a%20car%20from%20Mehmada%20Motors." target="_blank" rel="noopener">Book Now</a>
+      <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="heroSec">
+    <div class="hero-pin">
+    <div class="carousel" id="heroCarousel">
+      <div class="slides" id="heroSlides">
+        <div class="slide" data-car="prado-white">
+          <img src="assets/prado-white.jpg" alt="White Toyota Land Cruiser Prado — Mehmada Motors">
+          <div class="slide-info"><span class="tag">SUV · 7 SEATS</span><h3>Toyota Land Cruiser Prado</h3><p>White · Automatic · With / without driver</p><span class="rate">Call for rate</span><button class="slide-cta" type="button">Customize &amp; Book &#8599;</button></div>
+        </div>
+        <div class="slide" data-car="prado-black">
+          <img src="assets/prado-black.jpg" alt="Black Toyota Land Cruiser Prado — Mehmada Motors">
+          <div class="slide-info"><span class="tag">SUV · 7 SEATS</span><h3>Toyota Land Cruiser Prado</h3><p>Black · Automatic · With / without driver</p><span class="rate">Call for rate</span><button class="slide-cta" type="button">Customize &amp; Book &#8599;</button></div>
+        </div>
+        <div class="slide" data-car="hilux-revo">
+          <img src="assets/hilux-revo.jpg" alt="Black Toyota Hilux Revo — Mehmada Motors">
+          <div class="slide-info"><span class="tag">PICKUP · 5 SEATS</span><h3>Toyota Hilux Revo</h3><p>Black · Double cabin · With / without driver</p><span class="rate">Call for rate</span><button class="slide-cta" type="button">Customize &amp; Book &#8599;</button></div>
+        </div>
+      </div>
+      <div class="dots" id="heroDots"></div>
+    </div>
+    <div class="wrap hero-overlay reveal">
+      <span class="eyebrow"><span class="dot"></span> Open 24 Hours &middot; Gujrat City</span>
+      <h1>
+        <span class="line"><span>Premium Rides</span></span>
+        <span class="line"><span>For <span class="lime">Every Journey</span></span></span>
+        <span class="line"><span>in Gujrat.</span></span>
+      </h1>
+      <p class="lead">Mehmada Motors &amp; Rent a Car — clean, well-kept SUVs on rent, with or without a driver. Book on WhatsApp in a minute, pick up in Gujrat City, drive away.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://wa.me/923134859526?text=Assalam-o-Alaikum%2C%20I%20want%20to%20book%20a%20car%20from%20Mehmada%20Motors." target="_blank" rel="noopener">Book on WhatsApp &#8599;</a>
+        <a class="btn ghost" href="#fleet">See the Fleet</a>
+      </div>
+      <div class="hero-stats">
+        <div><b><span data-count="24">0</span> Hours</b><span>Open day &amp; night</span></div>
+        <div><b><span data-count="5.0" data-decimals="1">0</span> &#9733;</b><span>Google rating</span></div>
+        <div><b>Gujrat</b><span>Pick-up in the city</span></div>
+      </div>
+      <div class="rating-pill"><b><i>&#9733;</i> 5.0</b><span>Google rating &middot; Rent a Car</span></div>
+    </div>
+    </div>
+  </section>
+
+    <!-- BOOKING BAR -->
+    <div class="wrap booking">
+      <div class="booking-card reveal-zoom">
+        <div class="booking-top">
+          <span class="label">Driver:</span>
+          <div class="toggle" id="driverToggle">
+            <button type="button" class="active" data-driver="With driver">With driver</button>
+            <button type="button" data-driver="Without driver">Without driver</button>
+          </div>
+          <span class="label" style="margin-left:auto">Booking goes straight to our WhatsApp.</span>
+        </div>
+        <div class="booking-grid">
+          <div class="field">
+            <label for="car">Choose your car</label>
+            <select id="car">
+              <option>Toyota Land Cruiser Prado — White</option>
+              <option>Toyota Land Cruiser Prado — Black</option>
+              <option>Toyota Hilux Revo — Black</option>
+              <option>Any available car</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pickup">Pick-up</label>
+            <select id="pickup">
+              <option>Gujrat City</option>
+              <option>Mehmada Motors Office — Mamada, Gujrat</option>
+              <option>Other (tell us on WhatsApp)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Pick-up date</label>
+            <input type="date" id="date">
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn" id="searchBtn" type="button">Search &amp; Book &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>TOYOTA PRADO <i>&#10022;</i></span><span>HILUX REVO <i>&#10022;</i></span><span>OPEN 24 HOURS <i>&#10022;</i></span><span>GUJRAT CITY <i>&#10022;</i></span><span>WITH DRIVER <i>&#10022;</i></span><span>WITHOUT DRIVER <i>&#10022;</i></span>
+    </div>
+  </div>
+
+  <!-- FLEET -->
+  <section id="fleet">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Our Vehicle Fleet</h2>
+        <p>Real cars from our own yard in Gujrat — clean, serviced and ready to go, day or night.</p>
+      </div>
+      <div class="tabs reveal" id="fleetTabs">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="suv">SUV</button>
+        <button data-filter="pickup">Pickup</button>
+      </div>
+      <div class="fleet-grid">
+        <article class="car-card reveal-left" data-cat="suv">
+          <div class="img"><img src="assets/prado-white.jpg" alt="White Toyota Land Cruiser Prado"></div>
+          <div class="body">
+            <span class="tag">SUV &middot; 7 Seats</span>
+            <h3>Toyota Land Cruiser Prado</h3>
+            <p class="meta">White &middot; Automatic &middot; With / without driver</p>
+            <div class="row">
+              <div class="price"><b>Call for rate</b><span>per day</span></div>
+              <button class="btn small" type="button" data-customize="prado-white">Book &#8599;</button>
+            </div>
+          </div>
+        </article>
+        <article class="car-card reveal-zoom d1" data-cat="suv">
+          <div class="img"><img src="assets/prado-black.jpg" alt="Black Toyota Land Cruiser Prado"></div>
+          <div class="body">
+            <span class="tag">SUV &middot; 7 Seats</span>
+            <h3>Toyota Land Cruiser Prado</h3>
+            <p class="meta">Black &middot; Automatic &middot; With / without driver</p>
+            <div class="row">
+              <div class="price"><b>Call for rate</b><span>per day</span></div>
+              <button class="btn small" type="button" data-customize="prado-black">Book &#8599;</button>
+            </div>
+          </div>
+        </article>
+        <article class="car-card reveal-right d2" data-cat="pickup">
+          <div class="img"><img src="assets/hilux-revo.jpg" alt="Black Toyota Hilux Revo"></div>
+          <div class="body">
+            <span class="tag">Pickup &middot; 5 Seats</span>
+            <h3>Toyota Hilux Revo</h3>
+            <p class="meta">Black &middot; Double cabin &middot; With / without driver</p>
+            <div class="row">
+              <div class="price"><b>Call for rate</b><span>per day</span></div>
+              <button class="btn small" type="button" data-customize="hilux-revo">Book &#8599;</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Why Mehmada?</h2>
+        <p>Simple, honest renting — no hidden charges, no waiting. Call any time, even at 2 in the morning.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal-left"><div class="ico">&#128336;</div><h3>Open 24 Hours</h3><p>Day or night, weekday or weekend — call any time and we answer.</p></div>
+        <div class="why-card reveal-zoom d1"><div class="ico">&#10003;</div><h3>Clean &amp; Serviced Cars</h3><p>Every car is checked and cleaned before it leaves our yard.</p></div>
+        <div class="why-card reveal-zoom d2"><div class="ico">&#128663;</div><h3>Driver Available</h3><p>Take the car yourself, or take it with an experienced driver.</p></div>
+        <div class="why-card reveal-right d3"><div class="ico">&#128205;</div><h3>Easy Pick-up in Gujrat</h3><p>Pick up from our office in Mamada, Gujrat — or ask for delivery in the city.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>How It Works</h2>
+        <p>Three steps and you are on the road.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal-left"><h3>Message us on WhatsApp</h3><p>Tell us the car, the date and where you need it. We confirm availability in minutes.</p></div>
+        <div class="step reveal-zoom d1"><h3>Pick your car</h3><p>Choose with or without a driver. Bring your CNIC and driving licence for self-drive.</p></div>
+        <div class="step reveal-right d2"><h3>Drive away</h3><p>Pick up in Gujrat City, enjoy the ride, and return the car at the same place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Visit or Call Us</h2>
+        <p>We are in Mamada, Gujrat — open 24 hours, every day.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>Mehmada Motors &amp; Rent a Car</h3>
+          <div class="c-row"><div class="ico">&#128205;</div><div><b>Address</b><span>H3WM+M72, Mamada, Gujrat, Punjab, Pakistan</span></div></div>
+          <div class="c-row"><div class="ico">&#9742;</div><div><b>Phone / WhatsApp</b><a href="tel:+923134859526">0313 4859526</a></div></div>
+          <div class="c-row"><div class="ico">&#128336;</div><div><b>Hours</b><span>Open 24 hours — every day</span></div></div>
+          <div class="c-row"><div class="ico">&#9733;</div><div><b>Google Rating</b><span>5.0 &#9733; — Rental car return location in Gujrat City</span></div></div>
+          <div class="c-row"><div class="ico">&#128247;</div><div><b>Instagram</b><a href="https://www.instagram.com/reel/Dd0hiZ5qxub/" target="_blank" rel="noopener">Watch our cars on Instagram &#8599;</a></div></div>
+          <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" href="https://wa.me/923134859526?text=Assalam-o-Alaikum%2C%20I%20want%20to%20book%20a%20car." target="_blank" rel="noopener">WhatsApp Us</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=H3WM%2BM72+Mamada+Gujrat" target="_blank" rel="noopener">Get Directions &#8599;</a>
+          </div>
+        </div>
+        <div class="map reveal d1">
+          <iframe title="Mehmada Motors & Rent a Car — map" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sH3WM%2BM72+Mamada+Gujrat" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:14px"><span class="mark">M</span><span>MEHMADA<small>MOTORS &amp; RENT A CAR</small></span></a>
+        <p style="margin-top:14px">Premium SUVs on rent in Gujrat City — open 24 hours, with or without a driver.</p>
+        <h4 style="margin-top:26px">Get updates</h4>
+        <form class="sub-row" id="subForm">
+          <input type="email" id="subEmail" placeholder="Enter your email" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p class="sub-ok" id="subOk">You&rsquo;re in &mdash; first deal lands this week.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul class="foot-links">
+          <li><a href="#fleet">Our Fleet</a></li>
+          <li><a href="#why">Why Mehmada</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#contact">Contact &amp; Directions</a></li>
+          <li><a href="https://www.instagram.com/reel/Dd0hiZ5qxub/" target="_blank" rel="noopener">Instagram &#8599;</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap copy">
+    <span>&copy; 2026 Mehmada Motors &amp; Rent a Car, Gujrat City.</span>
+    <span>Open 24 hours &middot; 0313 4859526</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923134859526?text=Assalam-o-Alaikum%2C%20I%20want%20to%20book%20a%20car%20from%20Mehmada%20Motors." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.5c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.6 1.2 1.2-4.4-.3-.4C5.4 20.7 4.9 18.9 4.9 17 4.9 10.9 9.9 6 16 6s11.1 4.9 11.1 11S22.1 27.5 16 27.5zm6.3-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.7-.4z"/></svg>
+</a>
+
+  <!-- CUSTOMIZER -->
+  <div class="modal" id="customizer" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="custTitle">
+      <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+      <div class="modal-head">
+        <img id="custImg" src="assets/prado-white.jpg" alt="">
+        <div><p class="modal-kicker">Customize your booking</p><h3 id="custTitle">Toyota Land Cruiser Prado</h3><p id="custMeta">White · SUV · 7 seats · Call for rate</p></div>
+      </div>
+      <form id="custForm">
+        <label>Car
+          <select id="fCar">
+            <option value="prado-white">Toyota Land Cruiser Prado — White</option>
+            <option value="prado-black">Toyota Land Cruiser Prado — Black</option>
+            <option value="hilux-revo">Toyota Hilux Revo — Black</option>
+          </select>
+        </label>
+        <div class="seg" id="fDriver">
+          <button type="button" class="on" data-v="With driver">With driver</button>
+          <button type="button" data-v="Without driver">Without driver</button>
+        </div>
+        <div class="frow">
+          <label>Pick-up date <input type="date" id="fFrom"></label>
+          <label>Return date <input type="date" id="fTo"></label>
+        </div>
+        <label>Pick-up location
+          <select id="fPlace"><option>Gujrat City</option><option>Mamada Office</option><option>Other (write in notes)</option></select>
+        </label>
+        <div class="frow">
+          <label>Your name <input type="text" id="fName" placeholder="e.g. Ahmed Raza" autocomplete="name"></label>
+          <label>Your phone <input type="tel" id="fPhone" placeholder="03xx xxxxxxx" autocomplete="tel"></label>
+        </div>
+        <label>Notes (optional) <input type="text" id="fNotes" placeholder="e.g. Need the car at 9 AM"></label>
+        <label class="wa-label">WhatsApp number — booking is number par jayegi
+          <input type="tel" id="fWa" value="0313 4859526" autocomplete="off">
+          <span class="wa-hint">Number badal sakte hain — booking usi number par jayegi jo yahan likha hai.</span>
+        </label>
+        <p class="summary" id="custSummary"></p>
+        <button class="btn primary big" type="submit">WhatsApp par bhejo <span class="arr">&#8599;</span></button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // sticky header shadow
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+  // mobile menu
+  const burger = document.getElementById('burger'), navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal (all variants)
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom').forEach(el => io.observe(el));
+
+  // marquee: duplicate content for a seamless loop
+  const track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+
+  // count-up numbers when visible
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || '0', 10);
+    const t0 = performance.now(), dur = 1200;
+    (function tick(t) {
+      const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = (end * ease).toFixed(dec);
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+    cio.unobserve(el);
+  }), {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  // scroll-linked motion: progress bar, hero text fade, card image parallax, scroll-driven carousel
+  const progress = document.getElementById('progress');
+  const heroText = document.querySelector('.hero-overlay');
+  const heroSec = document.getElementById('heroSec');
+  const cardImgs = Array.from(document.querySelectorAll('.car-card .img img'));
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, max = document.body.scrollHeight - innerHeight;
+      progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      // the hero is pinned (300vh): scrolling through it swipes the car — the page stays put until the last car
+      if (heroSec) {
+        const total = heroSec.offsetHeight - innerHeight;
+        const p = total > 0 ? Math.min(Math.max(-heroSec.getBoundingClientRect().top / total, 0), 1) : 0;
+        slidesEl.style.transform = `translateX(${-(p * (N - 1) * 100)}%)`;
+        const idx = Math.round(p * (N - 1));
+        dotsEl.querySelectorAll('span').forEach((d, j) => d.classList.toggle('on', j === idx));
+        if (heroText) heroText.style.opacity = Math.max(1 - p * 1.5, 0);
+      }
+      cardImgs.forEach(img => {
+        const r = img.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) {
+          const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          img.style.objectPosition = `center ${35 + p * -14}%`;
+        }
+      });
+      ticking = false;
+    });
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+
+  // driver toggle
+  let driver = 'With driver';
+  document.querySelectorAll('#driverToggle button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#driverToggle button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); driver = b.dataset.driver;
+  }));
+
+  // booking -> WhatsApp
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    const car = document.getElementById('car').value;
+    const pickup = document.getElementById('pickup').value;
+    const date = document.getElementById('date').value || 'not decided yet';
+    const msg = `Assalam-o-Alaikum, I want to book from Mehmada Motors.%0A%0ACar: ${encodeURIComponent(car)}%0ADriver: ${encodeURIComponent(driver)}%0APick-up: ${encodeURIComponent(pickup)}%0ADate: ${encodeURIComponent(date)}`;
+    open(`https://wa.me/923134859526?text=${msg}`, '_blank');
+  });
+
+  // fleet filter
+  document.querySelectorAll('#fleetTabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#fleetTabs button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.filter;
+    document.querySelectorAll('.car-card').forEach(c => {
+      const show = f === 'all' || c.dataset.cat === f;
+      c.style.display = show ? '' : 'none';
+    });
+  }));
+
+  // subscribe (front-end only, like the reference)
+  document.getElementById('subForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('subOk').style.display = 'block';
+    document.getElementById('subEmail').value = '';
+  });
+
+  // ---------- hero car carousel (driven by page scroll; a swipe scrolls the page one car) ----------
+  const CARS = {
+    'prado-white': {name:'Toyota Land Cruiser Prado', meta:'White · SUV · 7 seats · Call for rate', img:'assets/prado-white.jpg'},
+    'prado-black': {name:'Toyota Land Cruiser Prado', meta:'Black · SUV · 7 seats · Call for rate', img:'assets/prado-black.jpg'},
+    'hilux-revo': {name:'Toyota Hilux Revo', meta:'Black · Pickup · 5 seats · Call for rate', img:'assets/hilux-revo.jpg'}
+  };
+  const carousel = document.getElementById('heroCarousel');
+  const slidesEl = document.getElementById('heroSlides');
+  const dotsEl = document.getElementById('heroDots');
+  const N = slidesEl.children.length;
+  let swiped = false;
+  N && Array.from({length:N}).forEach(() => {
+    dotsEl.appendChild(document.createElement('span'));
+  });
+  // a horizontal swipe on the hero scrolls the page by one car, so the scroll drives the swipe
+  let sx = null, dragging = false;
+  carousel.addEventListener('pointerdown', e => { sx = e.clientX; dragging = true; swiped = false; });
+  carousel.addEventListener('pointerup', e => {
+    if (!dragging || sx === null) return;
+    const dx = e.clientX - sx;
+    swiped = Math.abs(dx) > 10;
+    if (Math.abs(dx) > 45) {
+      const step = heroSec.offsetHeight / N;
+      scrollBy({top: dx < 0 ? step : -step, behavior:'smooth'});
+    }
+    dragging = false; sx = null;
+  });
+  carousel.addEventListener('pointercancel', () => { dragging = false; sx = null; });
+
+  // ---------- customizer ----------
+  const modal = document.getElementById('customizer');
+  const fCar = document.getElementById('fCar'), fDriver = document.getElementById('fDriver');
+  const fFrom = document.getElementById('fFrom'), fTo = document.getElementById('fTo');
+  const fPlace = document.getElementById('fPlace'), fName = document.getElementById('fName');
+  const fPhone = document.getElementById('fPhone'), fNotes = document.getElementById('fNotes');
+  const fWa = document.getElementById('fWa'), summary = document.getElementById('custSummary');
+  let custDriver = 'With driver';
+  function setCar(key) {
+    const c = CARS[key]; if (!c) return;
+    fCar.value = key;
+    document.getElementById('custImg').src = c.img;
+    document.getElementById('custTitle').textContent = c.name;
+    document.getElementById('custMeta').textContent = c.meta;
+    updateSummary();
+  }
+  function updateSummary() {
+    const c = CARS[fCar.value];
+    summary.textContent =
+      'Car: ' + c.name + ' (' + c.meta.split(' · ')[0] + ')\n' +
+      'Driver: ' + custDriver + '\n' +
+      'Pick-up: ' + (fFrom.value || '—') + (fTo.value ? '  →  Return: ' + fTo.value : '') + ' · ' + fPlace.value + '\n' +
+      'Rate: Call for rate · WhatsApp: ' + (fWa.value.trim() || '—');
+  }
+  function openCustomizer(key) {
+    setCar(key || 'prado-white');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCustomizer() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  slidesEl.querySelectorAll('.slide').forEach(s => s.addEventListener('click', () => { if (swiped) { swiped = false; return; } openCustomizer(s.dataset.car); }));
+  document.querySelectorAll('[data-customize]').forEach(b => b.addEventListener('click', () => openCustomizer(b.dataset.customize)));
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeCustomizer));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCustomizer(); });
+  fCar.addEventListener('change', () => setCar(fCar.value));
+  fDriver.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    fDriver.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); custDriver = b.dataset.v; updateSummary();
+  }));
+  [fFrom, fTo, fPlace, fName, fPhone, fNotes, fWa].forEach(el => el.addEventListener('input', updateSummary));
+  document.getElementById('custForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = CARS[fCar.value];
+    let num = fWa.value.replace(/\D/g, '');
+    if (num.startsWith('0')) num = '92' + num.slice(1);
+    if (num.length < 10 || num.length > 13) { alert('WhatsApp number theek nahi hai — dobara check karein.'); fWa.focus(); return; }
+    const lines = [
+      'Assalam-o-Alaikum! I want to book a car from Mehmada Motors & Rent a Car.',
+      '',
+      'Car: ' + c.name + ' (' + c.meta.split(' · ')[0] + ')',
+      'Driver: ' + custDriver,
+      'Pick-up date: ' + (fFrom.value || 'not decided yet'),
+      'Return date: ' + (fTo.value || 'not decided yet'),
+      'Pick-up: ' + fPlace.value,
+      'Name: ' + (fName.value.trim() || '—'),
+      'My phone: ' + (fPhone.value.trim() || '—'),
+      'Notes: ' + (fNotes.value.trim() || '—')
+    ];
+    open('https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    closeCustomizer();
+  });
+
+  // first paint: position the hero car from the current scroll position
+  onScroll();
+</script>
+</body>
+</html>
